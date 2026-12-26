@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-26T18:20:31.900Z",
+  "v": 2,
+  "ways": 3077,
+  "pois": 811,
+  "bytes": 329437,
+  "counts": [
+    {
+      "tipo": "segregada",
+      "tramos": 2299
+    },
+    {
+      "tipo": "pintada",
+      "tramos": 469
+    },
+    {
+      "tipo": "compartida",
+      "tramos": 309
+    }
+  ],
+  "poiCounts": [
+    {
+      "tipo": "estacionamiento",
+      "puntos": 575
+    },
+    {
+      "tipo": "taller",
+      "puntos": 198
+    },
+    {
+      "tipo": "reparacion",
+      "puntos": 38
+    }
+  ]
+}
