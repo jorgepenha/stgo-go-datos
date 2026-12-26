@@ -1,0 +1,11 @@
+{
+  "name": "stgo-go-datos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ciclovías, biciestacionamientos y talleres de la Región Metropolitana para la app STGO GO (datos de OpenStreetMap)",
+  "scripts": {
+    "actualizar": "node scripts/actualizar.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "ODbL-1.0"
+}

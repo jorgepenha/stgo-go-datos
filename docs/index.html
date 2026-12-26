@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STGO GO · Datos de ciclovías</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.6">
+<h1>STGO GO · Datos de ciclovías</h1>
+<p>Ciclovías, biciestacionamientos y talleres de la Región Metropolitana que usa la app STGO GO. Se actualizan cada semana.</p>
+<ul><li><a href="ciclovias.json">ciclovias.json</a> (datos)</li><li><a href="meta.json">meta.json</a> (fecha y cantidades)</li></ul>
+<p id="m">Cargando…</p>
+<p>Datos © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, disponibles bajo la licencia ODbL.</p>
+<script>fetch('meta.json').then(r=>r.json()).then(m=>{document.getElementById('m').textContent=`Última actualización: ${new Date(m.updated).toLocaleString('es-CL')} · ${m.ways.toLocaleString('es-CL')} tramos · ${m.pois.toLocaleString('es-CL')} puntos`}).catch(()=>{document.getElementById('m').textContent='Aún no hay datos publicados.'})</script>
+</body></html>

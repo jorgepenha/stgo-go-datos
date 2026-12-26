@@ -1,0 +1,31 @@
+name: Actualizar ciclovías
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'   # todos los lunes a las 9:17 UTC (6:17 en Santiago, horario de verano)
+  workflow_dispatch:       # botón "Run workflow" para actualizar a mano
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Descargar ciclovías de OpenStreetMap
+        run: npm run actualizar
+      - name: Publicar si cambiaron
+        run: |
+          git config user.name "stgo-go-bot"
+          git config user.email "soportestgogo@gmail.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Actualiza ciclovías $(date -u +%Y-%m-%d)"
+            git push
+          fi
